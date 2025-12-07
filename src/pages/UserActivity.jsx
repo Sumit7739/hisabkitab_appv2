@@ -92,17 +92,26 @@ export default function UserActivity() {
                             <div>
                                 <h2 className="text-2xl font-bold">{user.name}</h2>
                                 <div className="flex items-center gap-2 mt-1 text-indigo-100">
-                                    {user.email && (
+                                    {user.is_guest == 1 ? (
                                         <div className="flex items-center gap-1">
-                                            <Mail className="w-4 h-4" />
-                                            <span className="text-sm">{user.email}</span>
+                                            <User className="w-4 h-4" />
+                                            <span className="text-sm">Guest User</span>
                                         </div>
-                                    )}
-                                    {user.phone && (
-                                        <div className="flex items-center gap-1">
-                                            <Phone className="w-4 h-4" />
-                                            <span className="text-sm">{user.phone}</span>
-                                        </div>
+                                    ) : (
+                                        <>
+                                            {user.email && (
+                                                <div className="flex items-center gap-1">
+                                                    <Mail className="w-4 h-4" />
+                                                    <span className="text-sm">{user.email}</span>
+                                                </div>
+                                            )}
+                                            {user.phone && (
+                                                <div className="flex items-center gap-1">
+                                                    <Phone className="w-4 h-4" />
+                                                    <span className="text-sm">{user.phone}</span>
+                                                </div>
+                                            )}
+                                        </>
                                     )}
                                 </div>
                                 <div className="mt-3 inline-flex px-3 py-1 bg-white/20 rounded-lg text-xs font-medium backdrop-blur-sm border border-white/10 capitalize">

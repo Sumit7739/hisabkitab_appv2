@@ -178,7 +178,7 @@ export default function UserDashboard() {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-32 relative">
             {/* Header */}
-            <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-30">
+            <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-30 pt-safe">
                 <div className="max-w-md mx-auto px-4 py-4 flex justify-between items-center">
                     <div>
                         <h1 className="text-xl font-bold text-gray-900 dark:text-white">Hisab Kitab</h1>
@@ -250,6 +250,39 @@ export default function UserDashboard() {
             </header>
 
             <main className="max-w-md mx-auto px-4 py-6 space-y-6">
+                {/* Summary Card */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-gradient-to-br from-primary to-blue-600 rounded-3xl p-6 text-white shadow-xl"
+                >
+                    <h3 className="text-sm font-medium opacity-90 mb-4">Overview</h3>
+                    <div className="grid grid-cols-3 gap-3">
+                        <div className="text-center">
+                            <p className="text-xs opacity-75 mb-2">Total Chats</p>
+                            <p className="text-3xl font-bold">{chats.length}</p>
+                        </div>
+                        <div className="text-center border-l border-white/20 pl-3">
+                            <p className="text-xs opacity-75 mb-2">You'll Get</p>
+                            <p className="text-xl font-bold text-green-200">
+                                ₹{chats.reduce((sum, chat) => {
+                                    const balance = parseFloat(chat.balance || 0);
+                                    return sum + (balance > 0 ? balance : 0);
+                                }, 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+                            </p>
+                        </div>
+                        <div className="text-center border-l border-white/20 pl-3">
+                            <p className="text-xs opacity-75 mb-2">You'll Give</p>
+                            <p className="text-xl font-bold text-red-200">
+                                ₹{chats.reduce((sum, chat) => {
+                                    const balance = parseFloat(chat.balance || 0);
+                                    return sum + (balance < 0 ? Math.abs(balance) : 0);
+                                }, 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+                            </p>
+                        </div>
+                    </div>
+                </motion.div>
+
                 {/* Search Bar */}
                 <div className="relative">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -280,18 +313,18 @@ export default function UserDashboard() {
                                 className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer flex justify-between items-center"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-lg font-bold text-gray-600 dark:text-gray-300">
+                                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-base font-bold text-gray-600 dark:text-gray-300">
                                         {chat.chat_name.charAt(0).toUpperCase()}
                                     </div>
                                     <div>
-                                        <div className="font-semibold text-gray-900 dark:text-white text-lg">{chat.chat_name}</div>
+                                        <div className="font-semibold text-gray-900 dark:text-white text-base">{chat.chat_name}</div>
                                         <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
                                             <Calendar className="w-3 h-3" /> {new Date(chat.created_at).toLocaleDateString()}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <div className={`font-bold text-lg ${getBalanceColor(chat.balance)}`}>
+                                    <div className={`font-bold text-base ${getBalanceColor(chat.balance)}`}>
                                         ₹{Math.abs(chat.balance).toFixed(2)}
                                     </div>
                                     <button
@@ -308,7 +341,7 @@ export default function UserDashboard() {
             </main>
 
             {/* Floating Action Buttons */}
-            <div className="fixed bottom-24 right-6 flex flex-col gap-4 z-20">
+            <div className="fixed bottom-32 right-6 flex flex-col gap-4 z-20" style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}>
                 <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

@@ -120,4 +120,29 @@ export const endpoints = {
     addGroupTransaction: (data) => api.post('/group_transaction.php', data),
     deleteGroupTransaction: (id) => api.delete(`/group_transaction.php?id=${id}`),
     getGroupBalance: (groupId) => api.get(`/group_balance.php?group_id=${groupId}`),
+    addGuestMember: (data) => api.post('/group_guest.php', data),
+
+    // Wallet
+    getWalletBalance: () => api.get('/wallet.php'),
+    initializeWallet: (data) => api.post('/wallet.php', data),
+    getWalletTransactions: (params) => api.get('/wallet.php', params),
+    addWalletTransaction: (data) => api.post('/wallet.php', data),
+    deleteWalletTransaction: (id) => api.delete(`/wallet.php?id=${id}`),
+
+    // Budgets & Goals
+    getBudgets: () => api.get('/wallet_budgets.php?path=budgets'),
+    setBudget: (data) => api.post('/wallet_budgets.php?path=budgets', data),
+    deleteBudget: (category) => api.delete(`/wallet_budgets.php?path=budgets&category=${encodeURIComponent(category)}`),
+    
+    
+    getGoals: () => api.get('/wallet_budgets.php?path=goals'),
+    createGoal: (data) => api.post('/wallet_budgets.php?path=goals', data),
+    updateGoal: (data) => api.put('/wallet_budgets.php?path=goals', data),
+    deleteGoal: (id) => api.delete(`/wallet_budgets.php?path=goals&id=${id}`),
+
+    // Global Analytics
+    getGlobalAnalytics: () => api.get('/global_analytics.php'),
+    getIncomeAnalytics: () => api.get('/analytics_income.php'),
+    getExpenseAnalytics: () => api.get('/analytics_expenses.php'),
+    getDebtAnalytics: () => api.get('/analytics_debts.php'),
 };

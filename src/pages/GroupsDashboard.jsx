@@ -147,47 +147,70 @@ export default function GroupsDashboard() {
                             <p className="text-sm mt-2">Create or join a group to get started!</p>
                         </div>
                     ) : (
-                        filteredGroups.map((group, i) => (
-                            <motion.div
-                                key={group.group_id}
-                                onClick={() => navigate(`/group/${group.group_id}`)}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.05 }}
-                                className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer"
-                            >
-                                <div className="flex justify-between items-start mb-3">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-12 h-12 bg-gradient-to-br from-primary to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                                            {group.group_name.charAt(0).toUpperCase()}
-                                        </div>
-                                        <div>
-                                            <div className="font-semibold text-gray-900 dark:text-white text-lg">
-                                                {group.group_name}
-                                            </div>
-                                            <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                                                <Users className="w-3 h-3" />
-                                                {group.member_count} {group.member_count === 1 ? 'member' : 'members'}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className={`font-bold text-lg ${getBalanceColor(group.total_credits, group.total_debits)}`}>
-                                        ₹{Math.abs(group.total_credits - group.total_debits).toFixed(2)}
-                                    </div>
-                                </div>
+                        filteredGroups.map((group, i) => {
+                            const balance = group.total_credits - group.total_debits;
+                            const isOwed = balance > 0;
+                            const isDebt = balance < 0;
 
-                                <div className="flex gap-4 text-xs text-gray-500 dark:text-gray-400 pt-3 border-t border-gray-100 dark:border-gray-700">
-                                    <div className="flex items-center gap-1">
-                                        <TrendingUp className="w-3 h-3" />
-                                        {group.transaction_count} transactions
+                            return (
+                                <motion.div
+                                    key={group.group_id}
+                                    onClick={() => navigate(`/group/${group.group_id}`)}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.05 }}
+                                    className={`p-5 rounded-2xl shadow-sm border transition-all hover:shadow-md cursor-pointer ${
+                                        isOwed ? 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-100 dark:from-green-900/20 dark:to-emerald-900/20 dark:border-green-900/50' :
+                                        isDebt ? 'bg-gradient-to-br from-red-50 to-orange-50 border-red-100 dark:from-red-900/20 dark:to-orange-900/20 dark:border-red-900/50' :
+                                        'bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700'
+                                    }`}
+                                >
+                                    <div className="flex justify-between items-start mb-3">
+                                        <div className="flex items-center gap-3">
+                                            <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-sm ${
+                                                isOwed ? 'bg-gradient-to-br from-green-500 to-emerald-600' :
+                                                isDebt ? 'bg-gradient-to-br from-red-500 to-orange-600' :
+                                                'bg-gradient-to-br from-primary to-purple-600'
+                                            }`}>
+                                                {group.group_name.charAt(0).toUpperCase()}
+                                            </div>
+                                            <div>
+                                                <div className="font-bold text-gray-900 dark:text-white text-lg">
+                                                    {group.group_name}
+                                                </div>
+                                                <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                                    <Users className="w-3 h-3" />
+                                                    {group.member_count} {group.member_count === 1 ? 'member' : 'members'}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs font-medium opacity-70 mb-0.5 text-gray-600 dark:text-gray-300">
+                                                {isOwed ? 'You are owed' : isDebt ? 'You owe' : 'Settled'}
+                                            </p>
+                                            <div className={`font-bold text-lg ${
+                                                isOwed ? 'text-green-600 dark:text-green-400' :
+                                                isDebt ? 'text-red-600 dark:text-red-400' :
+                                                'text-gray-400 dark:text-gray-500'
+                                            }`}>
+                                                {balance === 0 ? 'All Good' : `₹${Math.abs(balance).toFixed(2)}`}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-1">
-                                        <Calendar className="w-3 h-3" />
-                                        {new Date(group.created_at).toLocaleDateString()}
+
+                                    <div className="flex gap-4 text-xs text-gray-500 dark:text-gray-400 pt-3 border-t border-gray-200/50 dark:border-gray-700/50">
+                                        <div className="flex items-center gap-1">
+                                            <TrendingUp className="w-3 h-3" />
+                                            {group.transaction_count} transactions
+                                        </div>
+                                        <div className="flex items-center gap-1">
+                                            <Calendar className="w-3 h-3" />
+                                            {new Date(group.created_at).toLocaleDateString()}
+                                        </div>
                                     </div>
-                                </div>
-                            </motion.div>
-                        ))
+                                </motion.div>
+                            );
+                        })
                     )}
                 </div>
             </main>

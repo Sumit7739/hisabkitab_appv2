@@ -10,4 +10,8 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    host: true, // Expose on network for Tauri Android dev
+    port: 5173,
+  },
 })

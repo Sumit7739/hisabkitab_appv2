@@ -140,7 +140,7 @@ export default function UsersManagement() {
                                                 {user.name}
                                             </div>
                                             <div className="text-sm text-gray-500 dark:text-gray-400">
-                                                {user.email || user.phone}
+                                                {user.is_guest == 1 ? 'Guest User' : (user.email || user.phone)}
                                             </div>
                                         </div>
                                     </div>

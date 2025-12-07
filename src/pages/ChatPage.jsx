@@ -162,7 +162,7 @@ export default function ChatPage() {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
             {/* Header */}
-            <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-30">
+            <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-30 pt-safe">
                 <div className="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
                     <div className="flex items-center gap-3">
                         <button onClick={() => navigate('/dashboard')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
@@ -217,7 +217,7 @@ export default function ChatPage() {
                                 <div className="flex justify-between items-start gap-4 mb-1">
                                     <span className="font-bold text-lg">₹{parseFloat(msg.amount).toFixed(2)}</span>
                                     <span className="text-[10px] opacity-70 uppercase tracking-wider font-medium bg-black/5 dark:bg-white/10 px-1.5 py-0.5 rounded">
-                                        {msg.transaction_type === 'credit' ? 'You Gave' : 'You Got'}
+                                        {msg.transaction_type === 'credit' ? 'Credit' : 'Debit'}
                                     </span>
                                 </div>
                                 {msg.description && (
@@ -266,20 +266,20 @@ export default function ChatPage() {
                         return (
                             <>
                                 <button
-                                    onClick={() => canAddTransaction && openTransactionModal('credit')}
-                                    disabled={!canAddTransaction}
-                                    className={`flex-1 py-4 bg-green-600 text-white rounded-2xl font-bold shadow-lg shadow-green-600/20 transition-all flex items-center justify-center gap-2 active:scale-95 ${!canAddTransaction ? 'opacity-50 cursor-not-allowed grayscale' : 'hover:bg-green-700'}`}
-                                >
-                                    <ArrowUpRight className="w-5 h-5" />
-                                    You Gave
-                                </button>
-                                <button
                                     onClick={() => canAddTransaction && openTransactionModal('debit')}
                                     disabled={!canAddTransaction}
                                     className={`flex-1 py-4 bg-red-600 text-white rounded-2xl font-bold shadow-lg shadow-red-600/20 transition-all flex items-center justify-center gap-2 active:scale-95 ${!canAddTransaction ? 'opacity-50 cursor-not-allowed grayscale' : 'hover:bg-red-700'}`}
                                 >
                                     <ArrowDownLeft className="w-5 h-5" />
-                                    You Got
+                                    Debit
+                                </button>
+                                <button
+                                    onClick={() => canAddTransaction && openTransactionModal('credit')}
+                                    disabled={!canAddTransaction}
+                                    className={`flex-1 py-4 bg-green-600 text-white rounded-2xl font-bold shadow-lg shadow-green-600/20 transition-all flex items-center justify-center gap-2 active:scale-95 ${!canAddTransaction ? 'opacity-50 cursor-not-allowed grayscale' : 'hover:bg-green-700'}`}
+                                >
+                                    <ArrowUpRight className="w-5 h-5" />
+                                    Credit
                                 </button>
                             </>
                         );
@@ -299,7 +299,7 @@ export default function ChatPage() {
                         >
                             <div className="flex justify-between items-center mb-4">
                                 <h2 className={`text-xl font-bold ${transactionType === 'credit' ? 'text-green-600' : 'text-red-500'}`}>
-                                    {transactionType === 'credit' ? 'You Gave' : 'You Got'}
+                                    {transactionType === 'credit' ? 'Credit' : 'Debit'}
                                 </h2>
                                 <button onClick={() => setIsTransactionModalOpen(false)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <X className="w-6 h-6 text-gray-500" />
@@ -381,16 +381,16 @@ export default function ChatPage() {
                             <div className="space-y-4">
                                 <div className="bg-green-50 dark:bg-green-900/10 p-4 rounded-xl flex justify-between items-center">
                                     <div>
-                                        <p className="text-sm text-green-600 dark:text-green-400 font-medium">Total You Gave</p>
-                                        <p className="text-xs text-green-600/70 dark:text-green-400/70">Total Credits</p>
+                                        <p className="text-sm text-green-600 dark:text-green-400 font-medium">Total Credit</p>
+                                        <p className="text-xs text-green-600/70 dark:text-green-400/70">Money you gave</p>
                                     </div>
                                     <p className="text-xl font-bold text-green-700 dark:text-green-300">₹{breakdown.totalGiven.toLocaleString()}</p>
                                 </div>
 
                                 <div className="bg-red-50 dark:bg-red-900/10 p-4 rounded-xl flex justify-between items-center">
                                     <div>
-                                        <p className="text-sm text-red-600 dark:text-red-400 font-medium">Total You Got</p>
-                                        <p className="text-xs text-red-600/70 dark:text-red-400/70">Total Debits</p>
+                                        <p className="text-sm text-red-600 dark:text-red-400 font-medium">Total Debit</p>
+                                        <p className="text-xs text-red-600/70 dark:text-red-400/70">Money you got</p>
                                     </div>
                                     <p className="text-xl font-bold text-red-700 dark:text-red-300">₹{breakdown.totalGot.toLocaleString()}</p>
                                 </div>

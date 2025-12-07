@@ -69,6 +69,7 @@ export default function Settings() {
         {
             title: "Help & Support",
             items: [
+                { icon: <HelpCircle className="w-5 h-5" />, label: "Changelog", action: () => navigate('/changelog') },
                 { icon: <Shield className="w-5 h-5" />, label: "Privacy Policy", action: () => navigate('/privacy-policy') },
                 { icon: <HelpCircle className="w-5 h-5" />, label: "Terms of Service", action: () => navigate('/terms-of-service') },
             ]
@@ -161,7 +162,7 @@ export default function Settings() {
 
                 <div className="text-center text-xs text-gray-400 pb-4">
                     <br />
-                    v.2.3.5
+                    v2.4.1
                     <br />
                     <p className="text-xs mt-2">Created by <strong className='text-primary'>Sumit Srivastava</strong></p>
                 </div>

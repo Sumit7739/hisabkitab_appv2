@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Home, Users, Settings, Shield } from 'lucide-react';
+import { Home, Users, Settings, Shield, Wallet, BarChart3 } from 'lucide-react';
 import { OfflineStore } from '../lib/store';
 
 export default function BottomDock() {
@@ -26,10 +26,24 @@ export default function BottomDock() {
                 </button>
 
                 <button
+                    onClick={() => navigate('/wallet')}
+                    className={`p-3 rounded-full transition-all ${isActive('/wallet') ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                >
+                    <Wallet className="w-5 h-5" />
+                </button>
+
+                <button
                     onClick={() => navigate('/groups')}
                     className={`p-3 rounded-full transition-all ${isActive('/groups') || location.pathname.startsWith('/group/') ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                 >
                     <Users className="w-5 h-5" />
+                </button>
+
+                <button
+                    onClick={() => navigate('/analytics')}
+                    className={`p-3 rounded-full transition-all ${isActive('/analytics') ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                >
+                    <BarChart3 className="w-5 h-5" />
                 </button>
 
                 {user?.role === 'admin' && (

@@ -22,6 +22,15 @@ import UserActivity from './pages/UserActivity';
 import GroupsDashboard from './pages/GroupsDashboard';
 import GroupDetail from './pages/GroupDetail';
 import GroupSettings from './pages/GroupSettings';
+import GroupAnalytics from './pages/GroupAnalytics';
+import WalletPage from './pages/WalletPage';
+import AnalyticsPage from './pages/AnalyticsPage';
+import BudgetGoalsPage from './pages/BudgetGoalsPage';
+import GlobalAnalytics from './pages/GlobalAnalytics';
+import IncomeAnalytics from './pages/IncomeAnalytics';
+import ExpenseAnalytics from './pages/ExpenseAnalytics';
+import DebtAnalytics from './pages/DebtAnalytics';
+import Changelog from './pages/Changelog';
 
 function App() {
   useEffect(() => {
@@ -51,9 +60,18 @@ function App() {
         <Route path="/profile" element={<ProfileInfo />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/changelog" element={<Changelog />} />
         <Route path="/dashboard" element={<UserDashboard />} />
+        <Route path="/wallet" element={<WalletPage />} />
+        <Route path="/wallet/analytics" element={<AnalyticsPage />} />
+        <Route path="/wallet/budget-goals" element={<BudgetGoalsPage />} />
+        <Route path="/analytics" element={<GlobalAnalytics />} />
+        <Route path="/analytics/income" element={<IncomeAnalytics />} />
+        <Route path="/analytics/expenses" element={<ExpenseAnalytics />} />
+        <Route path="/analytics/debts" element={<DebtAnalytics />} />
         <Route path="/groups" element={<GroupsDashboard />} />
         <Route path="/group/:id" element={<GroupDetail />} />
+        <Route path="/group/:id/analytics" element={<GroupAnalytics />} />
         <Route path="/group/:id/settings" element={<GroupSettings />} />
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/chat/:id" element={<ChatPage />} />

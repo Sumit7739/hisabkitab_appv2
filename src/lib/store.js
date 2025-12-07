@@ -48,5 +48,25 @@ export const OfflineStore = {
         }
     },
 
+    // Wallet Storage
+    getWalletBalance: () => JSON.parse(localStorage.getItem('wallet_balance') || 'null'),
+    setWalletBalance: (balance) => localStorage.setItem('wallet_balance', JSON.stringify(balance)),
+    
+    getWalletTransactions: () => JSON.parse(localStorage.getItem('wallet_transactions') || '[]'),
+    setWalletTransactions: (transactions) => localStorage.setItem('wallet_transactions', JSON.stringify(transactions)),
+    
+    addWalletTransaction: (transaction) => {
+        const transactions = JSON.parse(localStorage.getItem('wallet_transactions') || '[]');
+        transactions.unshift({ ...transaction, synced: false, local_id: Date.now() });
+        localStorage.setItem('wallet_transactions', JSON.stringify(transactions));
+        return transactions[0];
+    },
+    
+    removeWalletTransaction: (id) => {
+        const transactions = JSON.parse(localStorage.getItem('wallet_transactions') || '[]');
+        const filtered = transactions.filter(t => t.id !== id && t.local_id !== id);
+        localStorage.setItem('wallet_transactions', JSON.stringify(filtered));
+    },
+
     getMembers: () => JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMBERS) || '[]')
 };
